@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Abe — Energy Professional. Thought Leader. Youth Development Advocate.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --charcoal: #141414;
+    --deep: #1a1a1a;
+    --card: #1e1e1e;
+    --border: rgba(255,255,255,0.07);
+    --white: #f5f0ea;
+    --white-dim: rgba(245,240,234,0.6);
+    --white-faint: rgba(245,240,234,0.15);
+    --gold: #003333;
+    --gold-light: #119494;
+    --emerald: #2d6a4f;
+    --emerald-light: #52b788;
+    --text: #d4cfc8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed; width: 10px; height: 10px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed; width: 36px; height: 36px;
+    border: 1px solid var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transition: transform 0.4s ease, opacity 0.3s;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+    backdrop-filter: blur(0px);
+    transition: backdrop-filter 0.3s, background 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    letter-spacing: 0.15em; color: var(--white);
+    text-decoration: none; text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--white-dim); text-decoration: none;
+    font-family: 'Syne', sans-serif; font-size: 0.75rem;
+    font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .logo-img {
+    height: 90px;   /* adjust as needed */
+    width: auto;
+    display: block;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 80% at 20% 80%, rgba(45,106,79,0.05) 0%, transparent 60%),
+                var(--black);
+  }
+
+  /* Animated grid lines */
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.25;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.15) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    animation: gridShift 20s linear infinite;
+  }
+  @keyframes gridShift { to { background-position: 60px 60px; } }
+
+  /* Floating particles */
+  .particles { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+  .particle {
+    position: absolute; border-radius: 50%;
+    background: var(--gold); opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100%) translateX(0); opacity: 0; }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.1; }
+    100% { transform: translateY(-100%) translateX(40px); opacity: 0; }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 800px;
+  }
+  .hero-eyebrow {
+    font-family: 'Syne', sans-serif; font-size: 0.7rem;
+    font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 1rem;
+    opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 9vw, 9rem);
+    font-weight: 300; line-height: 0.9;
+    color: var(--white); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+  .hero-name em { font-style: italic; color: #003333; }
+  .hero-tagline {
+    font-family: 'Syne', sans-serif; font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+    font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--white-dim); margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.9s ease 0.6s forwards;
+  }
+  .hero-desc {
+    max-width: 520px; font-size: 1rem; line-height: 1.8;
+    color: var(--white-dim); margin-bottom: 3rem;
+    opacity: 0; animation: fadeUp 0.9s ease 0.8s forwards;
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.9s ease 1s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.9rem 2rem;
+    background: var(--gold); color: var(--black);
+    font-family: 'Syne', sans-serif; font-size: 0.75rem;
+    font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: none;
+    transition: background 0.3s, transform 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-primary:hover { background: #003333; transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.9rem 2rem;
+    background: transparent; color: var(--white);
+    font-family: 'Syne', sans-serif; font-size: 0.75rem;
+    font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid var(--border); cursor: none;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-scroll-hint {
+    position: absolute; bottom: 3rem; left: 4rem; z-index: 2;
+    display: flex; align-items: center; gap: 1rem;
+    opacity: 0; animation: fadeUp 1s ease 1.4s forwards;
+  }
+  .scroll-line {
+    width: 40px; height: 1px; background: var(--white-faint);
+    position: relative; overflow: hidden;
+  }
+  .scroll-line::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: var(--gold); animation: scrollLine 2s ease infinite;
+  }
+  @keyframes scrollLine { to { left: 100%; } }
+  .scroll-label {
+    font-family: 'Syne', sans-serif; font-size: 0.65rem;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--white-faint);
+  }
+
+  /* Social sidebar */
+  .hero-socials {
+    position: absolute; right: 4rem; top: 50%; transform: translateY(-50%);
+    z-index: 2; display: flex; flex-direction: column;
+    gap: 1.5rem; align-items: center;
+    opacity: 0; animation: fadeRight 0.9s ease 1.2s forwards;
+  }
+  .hero-socials::before, .hero-socials::after {
+    content: ''; display: block; width: 1px; height: 60px; background: var(--border);
+  }
+  .social-link {
+    color: var(--white-faint); text-decoration: none;
+    font-family: 'Syne', sans-serif; font-size: 0.65rem;
+    letter-spacing: 0.1em; writing-mode: vertical-rl;
+    text-transform: uppercase; transition: color 0.3s;
+  }
+  .social-link:hover { color: var(--gold); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeRight {
+    from { opacity: 0; transform: translateY(-50%) translateX(20px); }
+    to { opacity: 1; transform: translateY(-50%) translateX(0); }
+  }
+
+  /* SECTION STYLES */
+  section { padding: 8rem 4rem; position: relative; }
+  .section-label {
+    font-family: 'Syne', sans-serif; font-size: 0.65rem;
+    font-weight: 600; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300; line-height: 1.1; color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .section-title em { font-style: italic; color: #003333; }
+
+  /* ABOUT SECTION */
+  #about { background: var(--charcoal); }
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center; max-width: 1200px; margin: 0 auto;
+  }
+  .about-image-wrap {
+    position: relative;
+  }
+  .about-image-placeholder {
+    width: 100%; aspect-ratio: 3/4;
+    /* background: linear-gradient(135deg, var(--deep) 0%, var(--card) 50%, rgba(201,168,76,0.08) 100%); */
+    background-image: url(NOG0081\ 6.jpg); 
+    background-size: cover;   
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  /* .about-image-placeholder::before {
+    content: 'DA';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem; font-weight: 300;
+    color: rgba(201,168,76,0.1);
+    position: absolute;
+  }
+  .about-image-placeholder::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.6), transparent 50%);
+  } */
+  .about-frame {
+    position: absolute; top: 1.5rem; left: 1.5rem; right: -1.5rem; bottom: -1.5rem;
+    border: 1px solid rgba(201,168,76,0.2); z-index: -1;
+  }
+  .about-badge {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    background: var(--gold); color: var(--black);
+    padding: 1.2rem 1.5rem; z-index: 2;
+    font-family: 'Syne', sans-serif;
+  }
+  .about-badge strong {
+    display: block; font-size: 2rem; font-weight: 800; line-height: 1;
+  }
+  .about-badge span {
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 600;
+  }
+  .about-text p {
+    font-size: 1rem; line-height: 1.9; color: var(--white-dim); margin-bottom: 1.5rem;
+  }
+  .about-text p.lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-style: italic; color: var(--white); font-weight: 300;
+    line-height: 1.6; margin-bottom: 2rem;
+  }
+
+  /* STATS */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 5rem;
+    border: 1px solid var(--border); max-width: 1200px; margin-inline: auto;
+  }
+  .stat-item {
+    padding: 2.5rem 2rem; border-right: 1px solid var(--border);
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { background: var(--card); }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300; color: var(--gold);
+    line-height: 1; display: block; margin-bottom: 0.5rem;
+  }
+  .stat-label {
+    font-family: 'Syne', sans-serif; font-size: 0.65rem;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--white-faint);
+  }
+
+  /* WHAT I DO */
+  #services { background: var(--black); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); max-width: 1200px; margin: 4rem auto 0;
+  }
+  .service-card {
+    background: var(--black); padding: 3rem 2.5rem;
+    position: relative; overflow: hidden;
+    transition: background 0.4s;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 2px; height: 0; background: var(--gold);
+    transition: height 0.4s ease;
+  }
+  .service-card:hover { background: var(--deep); }
+  .service-card:hover::before { height: 100%; }
+  .service-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem; font-weight: 300;
+    color: var(--border); position: absolute;
+    top: 1.5rem; right: 2rem; line-height: 1;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-number { color: rgba(201,168,76,0.15); }
+  .service-icon {
+    width: 40px; height: 40px; margin-bottom: 2rem;
+    border: 1px solid var(--border); display: flex;
+    align-items: center; justify-content: center;
+    color: var(--gold); font-size: 1.1rem;
+    transition: border-color 0.3s;
+  }
+  .service-card:hover .service-icon { border-color: var(--gold); }
+  .service-title {
+    font-family: 'Syne', sans-serif; font-size: 1rem;
+    font-weight: 700; color: var(--white); margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+  .service-desc { font-size: 0.85rem; line-height: 1.8; color: var(--white-faint); }
+  .service-tags { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    font-family: 'Syne', sans-serif; font-size: 0.6rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.3rem 0.7rem; border: 1px solid var(--border);
+    color: var(--white-faint);
+  }
+
+  /* ACHIEVEMENTS */
+  #achievements { background: var(--charcoal); overflow: hidden; }
+  .achievements-header {
+    max-width: 1200px; margin: 0 auto 4rem;
+  }
+  .timeline {
+    max-width: 1200px; margin: 0 auto;
+    position: relative;
+  }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 50%; top: 0; bottom: 0; width: 1px;
+    background: var(--border); transform: translateX(-50%);
+  }
+  .timeline-item {
+    display: grid; grid-template-columns: 1fr 80px 1fr;
+    gap: 2rem; align-items: start; margin-bottom: 3rem;
+  }
+  .timeline-content {
+    padding: 2rem;
+    background: var(--deep); border: 1px solid var(--border);
+    position: relative; transition: border-color 0.3s;
+  }
+  .timeline-content:hover { border-color: rgba(201,168,76,0.3); }
+  .timeline-item:nth-child(even) .timeline-content:first-child { visibility: hidden; }
+  .timeline-item:nth-child(odd) .timeline-content:last-child { visibility: hidden; }
+  .timeline-center {
+    display: flex; flex-direction: column; align-items: center;
+    padding-top: 2rem; gap: 0.5rem;
+  }
+  .timeline-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+    box-shadow: 0 0 20px rgba(201,168,76,0.5);
+  }
+  .timeline-year {
+    font-family: 'Syne', sans-serif; font-size: 0.65rem;
+    letter-spacing: 0.1em; color: var(--gold); writing-mode: vertical-rl;
+  }
+  .timeline-event {
+    font-family: 'Syne', sans-serif; font-size: 0.75rem;
+    font-weight: 700; color: var(--white); margin-bottom: 0.5rem;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .timeline-org {
+    font-size: 0.8rem; color: var(--gold); margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+  .timeline-desc { font-size: 0.8rem; line-height: 1.7; color: var(--white-faint); }
+
+  /* SPEAKING */
+  #speaking { background: var(--black); }
+  .speaking-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; max-width: 1200px; margin: 4rem auto 0;
+  }
+  .speaking-card {
+    border: 1px solid var(--border); padding: 2.5rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    background: var(--deep);
+  }
+  .speaking-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+  .speaking-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: linear-gradient(to right, var(--gold), var(--emerald-light));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .speaking-card:hover::after { transform: scaleX(1); }
+  .speaking-year {
+    font-family: 'Syne', sans-serif; font-size: 0.65rem;
+    letter-spacing: 0.2em; color: var(--gold); margin-bottom: 1rem;
+  }
+  .speaking-event {
+    font-family: 'Syne', sans-serif; font-size: 0.9rem;
+    font-weight: 700; color: var(--white); margin-bottom: 0.5rem;
+  }
+  .speaking-topic { font-size: 0.85rem; color: var(--white-faint); line-height: 1.6; }
+  .speaking-org {
+    margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+    font-family: 'Syne', sans-serif; font-size: 0.65rem;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--emerald-light);
+  }
+
+  .speaking-cta {
+    text-align: center; margin-top: 4rem;
+  }
+  .speaking-cta p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-style: italic; color: var(--white-dim);
+    margin-bottom: 2rem;
+  }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--charcoal); }
+  .testimonials-inner { max-width: 900px; margin: 4rem auto 0; }
+  .testimonial-track { position: relative; overflow: hidden; }
+  .testimonial-slide {
+    display: none; animation: fadeIn 0.5s ease;
+  }
+  .testimonial-slide.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-weight: 300; font-style: italic;
+    color: var(--white); line-height: 1.6;
+    margin-bottom: 2.5rem;
+  }
+  .testimonial-quote::before {
+    content: '"';
+    font-size: 5rem; color: var(--gold); opacity: 0.3;
+    line-height: 0; vertical-align: -1rem;
+    margin-right: 0.3rem;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .author-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--emerald));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 700; color: var(--black);
+    font-size: 0.8rem; flex-shrink: 0;
+  }
+  .author-info strong {
+    display: block; font-family: 'Syne', sans-serif;
+    font-size: 0.85rem; color: var(--white); margin-bottom: 0.2rem;
+  }
+  .author-info span { font-size: 0.75rem; color: var(--gold); }
+  .testimonial-nav {
+    display: flex; gap: 0.75rem; margin-top: 3rem;
+  }
+  .t-dot {
+    width: 24px; height: 2px; background: var(--border);
+    cursor: none; transition: background 0.3s, width 0.3s;
+  }
+  .t-dot.active { background: var(--gold); width: 48px; }
+
+  /* BLOG */
+  #insights { background: var(--black); }
+  .blog-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.5rem; max-width: 1200px; margin: 4rem auto 0;
+  }
+  .blog-card {
+    border: 1px solid var(--border); background: var(--deep);
+    overflow: hidden; transition: border-color 0.3s;
+  }
+  .blog-card:hover { border-color: rgba(201,168,76,0.3); }
+  .blog-card-featured { grid-row: span 2; }
+  .blog-image {
+    width: 100%; aspect-ratio: 16/9;
+    background: linear-gradient(135deg, var(--deep), rgba(201,168,76,0.1));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; color: rgba(201,168,76,0.2);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden; position: relative;
+  }
+  .blog-card-featured .blog-image { aspect-ratio: 4/3; font-size: 6rem; }
+  .blog-image-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--deep) 0%, rgba(45,106,79,0.15) 50%, rgba(201,168,76,0.1) 100%);
+  }
+  .blog-body { padding: 1.5rem; }
+  .blog-cat {
+    font-family: 'Syne', sans-serif; font-size: 0.6rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem;
+  }
+  .blog-title {
+    font-family: 'Syne', sans-serif; font-size: 0.9rem;
+    font-weight: 600; color: var(--white); line-height: 1.4;
+    margin-bottom: 0.75rem;
+  }
+  .blog-card-featured .blog-title { font-size: 1.3rem; }
+  .blog-excerpt { font-size: 0.8rem; line-height: 1.7; color: var(--white-faint); }
+  .blog-meta {
+    display: flex; gap: 1rem; margin-top: 1rem;
+    font-family: 'Syne', sans-serif; font-size: 0.65rem;
+    letter-spacing: 0.1em; color: var(--white-faint);
+  }
+
+  /* MOVEMENT */
+  #movement {
+    background: var(--black);
+    position: relative; overflow: hidden;
+    text-align: center;
+    padding: 10rem 4rem;
+  }
+  .movement-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 50%, rgba(45,106,79,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 30% 70%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+  .movement-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7vw, 7rem);
+    font-weight: 300; color: var(--white); line-height: 1;
+    margin-bottom: 2rem; position: relative; z-index: 1;
+  }
+  .movement-title em { color: var(--emerald-light); font-style: italic; }
+  .movement-desc {
+    max-width: 600px; margin: 0 auto 3rem;
+    font-size: 1rem; line-height: 1.9; color: var(--white-dim);
+    position: relative; z-index: 1;
+  }
+  .movement-ctas { position: relative; z-index: 1; display: flex; gap: 1rem; justify-content: center; }
+
+  /* CTA */
+  #cta {
+    background: var(--charcoal);
+    text-align: center; padding: 8rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+  .cta-label {
+    font-family: 'Syne', sans-serif; font-size: 0.65rem;
+    font-weight: 600; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2rem;
+  }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300; color: var(--white); margin-bottom: 1.5rem; line-height: 1.1;
+  }
+  .cta-title em { font-style: italic; color: #003333; }
+  .cta-sub { font-size: 1rem; color: var(--white-dim); margin-bottom: 3rem; }
+  .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer {
+    background: var(--black); padding: 4rem;
+    border-top: 1px solid var(--border);
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+  }
+  .footer-brand .nav-logo { font-size: 1.3rem; display: block; margin-bottom: 1.5rem; }
+  .footer-mission { font-size: 0.85rem; line-height: 1.8; color: var(--white-faint); margin-bottom: 1.5rem; }
+  .footer-socials { display: flex; gap: 1rem; }
+  .footer-social {
+    width: 36px; height: 36px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white-faint); font-family: 'Syne', sans-serif;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.05em;
+    text-decoration: none; transition: border-color 0.3s, color 0.3s;
+  }
+  .footer-social:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 {
+    font-family: 'Syne', sans-serif; font-size: 0.7rem;
+    font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--white); margin-bottom: 1.5rem;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.75rem; }
+  .footer-links a {
+    color: var(--white-faint); text-decoration: none;
+    font-size: 0.85rem; transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    max-width: 1200px; margin: 3rem auto 0;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 0.75rem; color: var(--white-faint); }
+  .footer-email {
+    font-family: 'Syne', sans-serif; font-size: 0.7rem;
+    letter-spacing: 0.1em; color: var(--gold); text-decoration: none;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* Accent line */
+  .gold-line {
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 1024px) {
+    nav { padding: 1.5rem 2rem; }
+    section { padding: 6rem 2rem; }
+    #hero { padding: 7rem 2rem 4rem; }
+    .about-inner { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .speaking-grid { grid-template-columns: 1fr 1fr; }
+    .blog-grid { grid-template-columns: 1fr 1fr; }
+    .blog-card-featured { grid-column: span 2; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .hero-socials { display: none; }
+    .timeline::before { left: 0; }
+    .timeline-item { grid-template-columns: 0 32px 1fr; gap: 1rem; }
+    .timeline-item:nth-child(even) .timeline-content:first-child,
+    .timeline-item:nth-child(odd) .timeline-content:last-child { display: none; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .speaking-grid { grid-template-columns: 1fr; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .blog-card-featured { grid-column: auto; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-ctas { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="TDA 2026 LOGO trans.png" alt="TDA Logo" class="logo-img">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">What I Do</a></li>
+    <li><a href="#achievements">Journey</a></li>
+    <li><a href="#speaking">Speaking</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Energy · Leadership · Youth Development</div>
+    <h1 class="hero-name">Daniel<br><em>Abe</em></h1>
+    <p class="hero-tagline">Energy Professional &nbsp;·&nbsp; Thought Leader &nbsp;·&nbsp; Youth Development Advocate</p>
+    <p class="hero-desc">Helping young professionals grow, lead, and build meaningful careers while shaping conversations in energy, leadership, and personal branding.</p>
+    <div class="hero-ctas">
+      <a href="#services" class="btn-primary">View Portfolio ↗</a>
+      <a href="#cta" class="btn-outline">Work With Me</a>
+      <a href="#speaking" class="btn-outline">Book Me to Speak</a>
+    </div>
+  </div>
+
+  <div class="hero-socials">
+    <a href="https://ng.linkedin.com/in/daniel-abe-839a871ab" class="social-link" target="_blank">LinkedIn</a>
+    <a href="#" class="social-link">Instagram</a>
+    <a href="mailto:hello@thedanielabe.com" class="social-link">Email</a>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Scroll to explore</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row reveal">
+  <div class="stat-item">
+    <span class="stat-number" data-target="10000">0</span>
+    <span class="stat-label">LinkedIn Followers</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number" data-target="15">0</span>
+    <span class="stat-label">Speaking Engagements</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number" data-target="5">0</span>
+    <span class="stat-label">Research Presentations</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number" data-target="500">0</span>
+    <span class="stat-label">Young Professionals Mentored</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-image-wrap reveal">
+      <div class="about-image-placeholder">
+        
+      </div>
+      <div class="about-frame"></div>
+      <div class="about-badge">
+        <strong>TDA</strong>
+        <span>Est. Nigeria</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label reveal">Who Is TDA</div>
+      <h2 class="section-title reveal">Beyond The<br><em>Resume.</em></h2>
+      <div class="gold-line reveal"></div>
+      <p class="lead reveal">Daniel Abe (TDA) is a Nigerian energy professional, speaker, youth development advocate, and personal branding strategist.</p>
+      <p class="reveal reveal-delay-1">Passionate about helping young professionals grow into globally relevant leaders, Daniel sits at a rare intersection — combining deep geoscience expertise with a gift for communication, leadership, and community building.</p>
+      <p class="reveal reveal-delay-2">From presenting at the Nigerian Association of Petroleum Explorationists (NAPE) to competing in the Shell Energy Transition Challenge, Daniel's journey is a testament to what happens when technical excellence meets purposeful visibility.</p>
+      <p class="reveal reveal-delay-3">His story — being called back for an opportunity because of the visibility his LinkedIn presence created — is the very message he now carries to thousands of young professionals across Nigeria and beyond.</p>
+      <div class="hero-ctas reveal reveal-delay-4" style="margin-top: 2.5rem;">
+        <a href="#" class="btn-primary">My Full Story ↗</a>
+        <a href="#services" class="btn-outline">Work With Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I DO -->
+<section id="services">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="section-label reveal">What I Do</div>
+    <h2 class="section-title reveal">Services &<br><em>Expertise</em></h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <span class="service-number">01</span>
+      <div class="service-icon">⚡</div>
+      <div class="service-title">Energy & Geoscience</div>
+      <p class="service-desc">Deep insights into upstream energy, geological analysis, and the evolving landscape of Nigeria's energy transition.</p>
+      <div class="service-tags">
+        <span class="tag">Upstream</span>
+        <span class="tag">Research</span>
+        <span class="tag">Energy Transition</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-number">02</span>
+      <div class="service-icon">🎯</div>
+      <div class="service-title">Personal Branding</div>
+      <p class="service-desc">LinkedIn growth strategy, visibility coaching, and career storytelling for professionals who want to be seen and remembered.</p>
+      <div class="service-tags">
+        <span class="tag">LinkedIn</span>
+        <span class="tag">Visibility</span>
+        <span class="tag">Coaching</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-number">03</span>
+      <div class="service-icon">🎤</div>
+      <div class="service-title">Speaking & Training</div>
+      <p class="service-desc">High-impact keynotes and workshops at conferences, leadership summits, youth events, and corporate training sessions.</p>
+      <div class="service-tags">
+        <span class="tag">Keynotes</span>
+        <span class="tag">Workshops</span>
+        <span class="tag">Bootcamps</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-number">04</span>
+      <div class="service-icon">🌱</div>
+      <div class="service-title">Youth Development</div>
+      <p class="service-desc">Mentorship, community building, and career empowerment programs designed to help young Africans rise to their full potential.</p>
+      <div class="service-tags">
+        <span class="tag">Mentorship</span>
+        <span class="tag">Community</span>
+        <span class="tag">Empowerment</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-number">05</span>
+      <div class="service-icon">📋</div>
+      <div class="service-title">Strategic Communications</div>
+      <p class="service-desc">Executive and project coordination support with a focus on strategic messaging, stakeholder engagement, and leadership communications.</p>
+      <div class="service-tags">
+        <span class="tag">Strategy</span>
+        <span class="tag">Communications</span>
+        <span class="tag">Projects</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <span class="service-number">06</span>
+      <div class="service-icon">🤝</div>
+      <div class="service-title">Partnerships & Collaborations</div>
+      <p class="service-desc">Connecting brands, organizations, and communities with purpose-driven initiatives that create lasting impact and mutual growth.</p>
+      <div class="service-tags">
+        <span class="tag">Brands</span>
+        <span class="tag">NGOs</span>
+        <span class="tag">Communities</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS TIMELINE -->
+<section id="achievements">
+  <div class="achievements-header">
+    <div class="section-label reveal">The Journey</div>
+    <h2 class="section-title reveal">Milestones &<br><em>Achievements</em></h2>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-content">
+        <div class="timeline-event">NAPE Conference Presentation</div>
+        <div class="timeline-org">Nigerian Association of Petroleum Explorationists</div>
+        <p class="timeline-desc">Presented original geological research at one of Nigeria's most prestigious energy industry conferences.</p>
+      </div>
+      <div class="timeline-center">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2023</div>
+      </div>
+      <div class="timeline-content"></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-content"></div>
+      <div class="timeline-center">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2023</div>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-event">Shell Energy Transition Challenge</div>
+        <div class="timeline-org">Shell Nigeria</div>
+        <p class="timeline-desc">Competed in Shell's prestigious energy transition challenge, showcasing innovative thinking on Nigeria's energy future.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-content">
+        <div class="timeline-event">Focus Energies — Operations & Projects</div>
+        <div class="timeline-org">Focus Energies Ltd</div>
+        <p class="timeline-desc">Gained hands-on upstream energy experience, contributing to operations, projects, and strategic communications.</p>
+      </div>
+      <div class="timeline-center">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2022</div>
+      </div>
+      <div class="timeline-content"></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-content"></div>
+      <div class="timeline-center">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2022</div>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-event">NYSC Leadership — CDS Coordinator</div>
+        <div class="timeline-org">National Youth Service Corps</div>
+        <p class="timeline-desc">Led community development initiatives and volunteered across multiple professional associations during national service.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-content">
+        <div class="timeline-event">10,000+ LinkedIn Milestone</div>
+        <div class="timeline-org">LinkedIn · Personal Brand</div>
+        <p class="timeline-desc">Grew a highly engaged professional following through consistent thought leadership, career insights, and authentic storytelling.</p>
+      </div>
+      <div class="timeline-center">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2021</div>
+      </div>
+      <div class="timeline-content"></div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-content"></div>
+      <div class="timeline-center">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2020</div>
+      </div>
+      <div class="timeline-content">
+        <div class="timeline-event">FUT Minna — Leadership Foundations</div>
+        <div class="timeline-org">Federal University of Technology, Minna</div>
+        <p class="timeline-desc">Graduated in Geology, while building leadership foundations through SPE, NMGS, NAPE student chapters, and campus community work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAKING -->
+<section id="speaking">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="section-label reveal">On Stage</div>
+    <h2 class="section-title reveal">Speaking<br><em>Engagements</em></h2>
+  </div>
+  <div class="speaking-grid">
+    <div class="speaking-card reveal">
+      <div class="speaking-year">2023</div>
+      <div class="speaking-event">NAPE Annual International Conference</div>
+      <p class="speaking-topic">Technical presentation on upstream geology and Nigeria's evolving hydrocarbon landscape.</p>
+      <div class="speaking-org">Nigerian Association of Petroleum Explorationists</div>
+    </div>
+    <div class="speaking-card reveal reveal-delay-1">
+      <div class="speaking-year">2023</div>
+      <div class="speaking-event">Creative Insight Conference</div>
+      <p class="speaking-topic">Personal branding for young creatives and professionals — the visibility advantage.</p>
+      <div class="speaking-org">Creative Industry · Lagos</div>
+    </div>
+    <div class="speaking-card reveal reveal-delay-2">
+      <div class="speaking-year">2022</div>
+      <div class="speaking-event">JCI EKO Leadership Summit</div>
+      <p class="speaking-topic">Youth leadership, career development, and building influence from where you are.</p>
+      <div class="speaking-org">Junior Chamber International · Lagos</div>
+    </div>
+    <div class="speaking-card reveal">
+      <div class="speaking-year">2022</div>
+      <div class="speaking-event">HSE Training Sessions</div>
+      <p class="speaking-topic">Health, safety & environment awareness training for early-career professionals in the energy sector.</p>
+      <div class="speaking-org">Energy Industry · Nigeria</div>
+    </div>
+    <div class="speaking-card reveal reveal-delay-1">
+      <div class="speaking-year">2021</div>
+      <div class="speaking-event">LinkedIn Visibility Bootcamp</div>
+      <p class="speaking-topic">Practical masterclass: How young professionals can use LinkedIn to attract opportunities and build their digital brand.</p>
+      <div class="speaking-org">Grow With TDA · Virtual</div>
+    </div>
+    <div class="speaking-card reveal reveal-delay-2" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: transparent; border-style: dashed;">
+      <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--white-dim); margin-bottom: 1rem; font-style: italic;">Your event could be next.</div>
+      <a href="#cta" class="btn-primary" style="font-size: 0.65rem;">Book Daniel to Speak ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="section-label reveal">Social Proof</div>
+    <h2 class="section-title reveal">What People<br><em>Say</em></h2>
+  </div>
+  <div class="testimonials-inner reveal">
+    <div class="testimonial-track">
+      <div class="testimonial-slide active">
+        <div class="testimonial-quote">Daniel has a rare ability to combine technical depth with a genuinely inspiring communication style. His session left our audience energized and ready to take action.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">AO</div>
+          <div class="author-info">
+            <strong>Adaeze Okafor</strong>
+            <span>Program Director · JCI EKO</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <div class="testimonial-quote">Working with Daniel changed how I think about my professional presence. His LinkedIn coaching helped me land a role I had been working toward for two years. He doesn't just teach strategy — he lives it.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">KE</div>
+          <div class="author-info">
+            <strong>Kolade Emmanuel</strong>
+            <span>Engineer · Energy Sector</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-slide">
+        <div class="testimonial-quote">Daniel is the kind of speaker who makes you believe that where you are right now is exactly where your story begins. His passion for youth empowerment is completely authentic.</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">FN</div>
+          <div class="author-info">
+            <strong>Funmilayo Nwosu</strong>
+            <span>Student Leader · FUT Minna</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-nav" id="tNav">
+      <div class="t-dot active" onclick="setSlide(0)"></div>
+      <div class="t-dot" onclick="setSlide(1)"></div>
+      <div class="t-dot" onclick="setSlide(2)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS / BLOG -->
+<section id="insights">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="section-label reveal">Thoughts & Analysis</div>
+    <h2 class="section-title reveal">Content &<br><em>Insights</em></h2>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card blog-card-featured reveal">
+      <div class="blog-image">
+        <div class="blog-image-bg"></div>
+        <span style="position:relative; z-index:1; font-size: 5rem; opacity: 0.15;">✦</span>
+      </div>
+      <div class="blog-body">
+        <div class="blog-cat">Career Growth</div>
+        <div class="blog-title">How to Grow in a Toxic Workplace Without Losing Yourself</div>
+        <div class="blog-excerpt">Navigating difficult work environments while maintaining your integrity, ambition, and mental health — a practical guide for early-career professionals.</div>
+        <div class="blog-meta"><span>8 min read</span><span>·</span><span>Career</span></div>
+      </div>
+    </div>
+    <div class="blog-card reveal reveal-delay-1">
+      <div class="blog-image" style="aspect-ratio: 16/9;">
+        <div class="blog-image-bg"></div>
+      </div>
+      <div class="blog-body">
+        <div class="blog-cat">Energy</div>
+        <div class="blog-title">Nigeria's Energy Transition: Opportunity or Threat for Young Geoscientists?</div>
+        <div class="blog-meta"><span>6 min read</span></div>
+      </div>
+    </div>
+    <div class="blog-card reveal reveal-delay-2">
+      <div class="blog-image" style="aspect-ratio: 16/9;">
+        <div class="blog-image-bg" style="background: linear-gradient(135deg, var(--deep) 0%, rgba(201,168,76,0.15) 100%);"></div>
+      </div>
+      <div class="blog-body">
+        <div class="blog-cat">Personal Branding</div>
+        <div class="blog-title">The LinkedIn Strategy That Got Me Called Back for an Opportunity I Was Rejected For</div>
+        <div class="blog-meta"><span>5 min read</span></div>
+      </div>
+    </div>
+    <div class="blog-card reveal">
+      <div class="blog-body" style="padding: 2rem;">
+        <div class="blog-cat">Leadership</div>
+        <div class="blog-title">What No One Tells You About Leading Peers Your Own Age</div>
+        <div class="blog-meta"><span>4 min read</span></div>
+      </div>
+    </div>
+    <div class="blog-card reveal reveal-delay-1">
+      <div class="blog-body" style="padding: 2rem;">
+        <div class="blog-cat">Youth Development</div>
+        <div class="blog-title">The Visibility Gap: Why Talented Young Africans Stay Invisible and How to Fix It</div>
+        <div class="blog-meta"><span>7 min read</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOVEMENT -->
+<section id="movement">
+  <div class="movement-bg"></div>
+  <div class="section-label reveal" style="justify-content: center;">The Why</div>
+  <h2 class="movement-title reveal">Grow With<br><em>TDA.</em></h2>
+  <p class="movement-desc reveal">A movement born from the belief that young professionals in Africa deserve more than talent — they deserve visibility, mentorship, and a community that believes in their potential before the world does.</p>
+  <div class="movement-ctas reveal">
+    <a href="#" class="btn-primary">Join The Movement ↗</a>
+    <a href="#cta" class="btn-outline">Partner With Us</a>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-label reveal">Let's Connect</div>
+  <h2 class="cta-title reveal">Let's Build<br><em>Impact Together.</em></h2>
+  <p class="cta-sub reveal">Whether you need a speaker, a brand strategist, a mentor, or a collaborator — let's create something meaningful.</p>
+  <div class="cta-buttons reveal">
+    <a href="mailto:hello@thedanielabe.com" class="btn-primary">Work With Me ↗</a>
+    <a href="#speaking" class="btn-outline">Invite Me to Speak</a>
+    <a href="https://ng.linkedin.com/in/daniel-abe-839a871ab" class="btn-outline" target="_blank">Connect on LinkedIn</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="nav-logo">TDA<span style="color:var(--gold);">.</span></span>
+      <p class="footer-mission">The intersection of Energy, Leadership, Personal Branding, and Youth Development. Building the next generation of globally relevant African professionals.</p>
+      <div class="footer-socials">
+        <a href="https://ng.linkedin.com/in/daniel-abe-839a871ab" class="footer-social" target="_blank">in</a>
+        <a href="#" class="footer-social">IG</a>
+        <a href="mailto:hello@thedanielabe.com" class="footer-social">@</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#achievements">Journey</a></li>
+        <li><a href="#speaking">Speaking</a></li>
+        <li><a href="#insights">Insights</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="#">Energy Consulting</a></li>
+        <li><a href="#">Personal Branding</a></li>
+        <li><a href="#">Speaking</a></li>
+        <li><a href="#">Youth Development</a></li>
+        <li><a href="#">Partnerships</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul class="footer-links">
+        <li><a href="mailto:hello@thedanielabe.com">hello@thedanielabe.com</a></li>
+        <li><a href="#">thedanielabe.com</a></li>
+        <li><a href="#">Book a Call</a></li>
+        <li><a href="#">Newsletter</a></li>
+        <li><a href="#">Grow With TDA</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Daniel Abe (TDA). All rights reserved.</span>
+    <a href="mailto:hello@thedanielabe.com" class="footer-email">hello@thedanielabe.com</a>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx - 5 + 'px'; cursor.style.top = my - 5 + 'px'; });
+function animateRing() { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx - 18 + 'px'; ring.style.top = ry - 18 + 'px'; requestAnimationFrame(animateRing); }
+animateRing();
+
+// Nav scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
+
+// Particles
+const particlesContainer = document.getElementById('particles');
+for (let i = 0; i < 20; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const s = Math.random() * 3 + 1;
+  p.style.cssText = `width:${s}px;height:${s}px;left:${Math.random()*100}%;bottom:0;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*10}s;`;
+  particlesContainer.appendChild(p);
+}
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+// Counter animation
+function animateCounter(el, target, duration = 1800) {
+  let start = 0;
+  const step = timestamp => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    const current = Math.floor(ease * target);
+    el.textContent = current >= 1000 ? (current / 1000).toFixed(1) + 'K+' : current + (progress < 1 ? '' : '+');
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target >= 1000 ? (target/1000).toFixed(0) + ',000+' : target + '+';
+  };
+  requestAnimationFrame(step);
+}
+const statObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const nums = e.target.querySelectorAll('[data-target]');
+      nums.forEach(n => animateCounter(n, parseInt(n.dataset.target)));
+      statObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelector('.stats-row') && statObserver.observe(document.querySelector('.stats-row'));
+
+// Testimonials
+let currentSlide = 0;
+function setSlide(n) {
+  document.querySelectorAll('.testimonial-slide').forEach((s,i) => s.classList.toggle('active', i === n));
+  document.querySelectorAll('.t-dot').forEach((d,i) => d.classList.toggle('active', i === n));
+  currentSlide = n;
+}
+setInterval(() => setSlide((currentSlide + 1) % 3), 5000);
+</script>
+</body>
+</html>

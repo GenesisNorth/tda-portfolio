@@ -1,0 +1,15 @@
+[2026-12-27T01:39:29.358Z] [log] 
+%cStop! font-family:helvetica; font-size:20px; font-size:50px; font-weight:bold; color:red; -webkit-text-stroke:1px black;
+[2026-12-27T01:39:29.359Z] [log] 
+%cThis is a browser feature intended for developers. If someone told you to copy-paste something here to enable an Instagram feature or "hack" someone's account, it is a scam and will give them access to your Instagram account. font-family:helvetica; font-size:20px; 
+[2026-12-27T01:39:29.359Z] [log] 
+%cSee https://www.facebook.com/selfxss for more information. font-family:helvetica; font-size:20px; 
+[2026-12-27T01:39:29.359Z] [log] 
+%c 
+[2026-12-27T01:39:29.391Z] [warning] No available adapters.
+[2026-12-27T01:39:30.073Z] [error] Access to XMLHttpRequest at 'https://web.facebook.com/ig_xsite_user_info/?_rdc=1&_rdr' (redirected from 'https://www.facebook.com/ig_xsite_user_info/') from origin 'https://www.instagram.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+[2026-12-27T01:39:30.073Z] [error] Failed to load resource: net::ERR_FAILED
+[2026-12-27T01:39:30.773Z] [error] Access to XMLHttpRequest at 'https://web.facebook.com/ig_xsite_user_info/?_rdc=1&_rdr' (redirected from 'https://www.facebook.com/ig_xsite_user_info/') from origin 'https://www.instagram.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+[2026-12-27T01:39:30.773Z] [error] Failed to load resource: net::ERR_FAILED
+[2026-12-27T01:39:31.658Z] [error] Access to XMLHttpRequest at 'https://web.facebook.com/ig_xsite_user_info/?_rdc=1&_rdr' (redirected from 'https://www.facebook.com/ig_xsite_user_info/') from origin 'https://www.instagram.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+[2026-12-27T01:39:31.658Z] [error] Failed to load resource: net::ERR_FAILED
