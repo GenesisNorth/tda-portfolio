@@ -7,3 +7,5 @@
 {"ts":"2026-12-27T01:39:32.953Z","cmd":"text","args":"","origin":"https://www.instagram.com/p/DU-EIKWDQNG/","durationMs":2,"status":"ok","hasCookies":false,"mode":"launched"}
 {"ts":"2026-12-27T01:39:33.006Z","cmd":"media","args":"--images","origin":"https://www.instagram.com/p/DU-EIKWDQNG/","durationMs":7,"status":"ok","hasCookies":false,"mode":"launched"}
 {"ts":"2026-12-27T01:39:33.097Z","cmd":"screenshot","args":"--viewport /private/tmp/claude-501/s/691022237025/scratchpad/ig.png","origin":"https://www.instagram.com/p/DU-EIKWDQNG/","durationMs":39,"status":"ok","hasCookies":false,"mode":"launched"}
+{"ts":"2026-12-27T02:03:34.558Z","cmd":"goto","args":"http://localhost:3001/","origin":"http://localhost:3001/","durationMs":170,"status":"ok","hasCookies":false,"mode":"launched"}
+{"ts":"2026-12-27T02:03:35.709Z","cmd":"console","args":"--errors","origin":"http://localhost:3001/","durationMs":16,"status":"ok","hasCookies":false,"mode":"launched"}

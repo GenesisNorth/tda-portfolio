@@ -13,3 +13,7 @@
 [2026-12-27T01:39:30.773Z] [error] Failed to load resource: net::ERR_FAILED
 [2026-12-27T01:39:31.658Z] [error] Access to XMLHttpRequest at 'https://web.facebook.com/ig_xsite_user_info/?_rdc=1&_rdr' (redirected from 'https://www.facebook.com/ig_xsite_user_info/') from origin 'https://www.instagram.com' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
 [2026-12-27T01:39:31.658Z] [error] Failed to load resource: net::ERR_FAILED
+[2026-12-27T02:03:34.644Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-27T02:03:34.697Z] [log] [HMR] connected
+[2026-12-27T02:03:37.865Z] [log] [Fast Refresh] rebuilding
+[2026-12-27T02:03:38.481Z] [log] [Fast Refresh] done in 716ms
