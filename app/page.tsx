@@ -3,6 +3,7 @@ import ArticleList from '@/components/ArticleList';
 import Clip from '@/components/Clip';
 import ContactForm from '@/components/ContactForm';
 import Count from '@/components/Count';
+import Photo from '@/components/Photo';
 import Seismic from '@/components/Seismic';
 import Work from '@/components/Work';
 import { getArticles } from '@/lib/articles';
@@ -13,7 +14,7 @@ export default function Home() {
     <>
       <section className="hero" id="top">
         <Seismic />
-        <img className="portrait" src="/assets/daniel-abe-portrait.webp" alt="Daniel Abe in a dark teal double-breasted suit" width={1488} height={1764} fetchPriority="high" />
+        <Photo full={1488} className="portrait" src="/assets/daniel-abe-portrait.webp" alt="Daniel Abe in a dark teal double-breasted suit" width={1488} height={1764} fetchPriority="high" />
         <div className="hero-text">
           <h1>Daniel<br />Abe</h1>
           <p className="hero-line">I build at the intersection of energy, strategy, leadership and impact.</p>
@@ -56,11 +57,11 @@ export default function Home() {
           <p>At the same conference I moderated the NAPE Young Professionals EnergyTech Pitch-a-Thon 2.0, sponsored by Heirs Energies, where young innovators pitched solutions to real industry problems. <Link href="/articles/from-ideas-to-impact/">Read what I saw</Link></p>
         </div>
         <div className="mosaic">
-          <img src="/media/pitch-stage.webp" alt="Daniel Abe moderating beneath the NAPE-YP EnergyTech Pitchathon 2026 banner" loading="lazy" />
-          <img src="/media/pitch-host.webp" alt="Daniel Abe speaking into a microphone at the lectern" loading="lazy" />
-          <img src="/media/pitch-audience.webp" alt="A full conference hall at the Pitch-a-Thon" loading="lazy" />
-          <img src="/media/pitch-finalist.webp" alt="Daniel Abe on stage with a finalist" loading="lazy" />
-          <img src="/media/pitch-group.webp" alt="Participants, judges and organisers together on stage" loading="lazy" />
+          <Photo full={1600} src="/media/pitch-stage.webp" alt="Daniel Abe moderating beneath the NAPE-YP EnergyTech Pitchathon 2026 banner" loading="lazy" />
+          <Photo full={1100} src="/media/pitch-host.webp" alt="Daniel Abe speaking into a microphone at the lectern" loading="lazy" />
+          <Photo full={1800} sizes="(max-width: 760px) 80vw, 92vw" src="/media/pitch-audience.webp" alt="A full conference hall at the Pitch-a-Thon" loading="lazy" />
+          <Photo full={1200} src="/media/pitch-finalist.webp" alt="Daniel Abe on stage with a finalist" loading="lazy" />
+          <Photo full={1600} src="/media/pitch-group.webp" alt="Participants, judges and organisers together on stage" loading="lazy" />
         </div>
       </section>
 
@@ -122,7 +123,7 @@ export default function Home() {
           <p>I don&apos;t want to simply build a successful career. I want one that creates value and opens doors for others. If excellence is your standard, we will work exceptionally well together.</p>
           <ContactForm />
         </div>
-        <img className="smile" src="/assets/daniel-abe-smiling.webp" alt="Daniel Abe smiling in a teal pinstripe suit" width={1200} height={1219} loading="lazy" />
+        <Photo full={1200} className="smile" src="/assets/daniel-abe-smiling.webp" alt="Daniel Abe smiling in a teal pinstripe suit" width={1200} height={1219} loading="lazy" />
       </section>
     </>
   );

@@ -17,3 +17,5 @@
 [2026-12-27T02:03:34.697Z] [log] [HMR] connected
 [2026-12-27T02:03:37.865Z] [log] [Fast Refresh] rebuilding
 [2026-12-27T02:03:38.481Z] [log] [Fast Refresh] done in 716ms
+[2026-12-27T02:08:42.539Z] [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[2026-12-27T02:08:42.586Z] [log] [HMR] connected

@@ -9,3 +9,9 @@
 {"ts":"2026-12-27T01:39:33.097Z","cmd":"screenshot","args":"--viewport /private/tmp/claude-501/s/691022237025/scratchpad/ig.png","origin":"https://www.instagram.com/p/DU-EIKWDQNG/","durationMs":39,"status":"ok","hasCookies":false,"mode":"launched"}
 {"ts":"2026-12-27T02:03:34.558Z","cmd":"goto","args":"http://localhost:3001/","origin":"http://localhost:3001/","durationMs":170,"status":"ok","hasCookies":false,"mode":"launched"}
 {"ts":"2026-12-27T02:03:35.709Z","cmd":"console","args":"--errors","origin":"http://localhost:3001/","durationMs":16,"status":"ok","hasCookies":false,"mode":"launched"}
+{"ts":"2026-12-27T02:08:42.414Z","cmd":"viewport","args":"1440x900 --scale 2","origin":"http://localhost:3001/","durationMs":1110,"status":"ok","hasCookies":false,"mode":"launched"}
+{"ts":"2026-12-27T02:08:42.766Z","cmd":"goto","args":"http://127.0.0.1:8793/","origin":"http://127.0.0.1:8793/","durationMs":128,"status":"ok","hasCookies":false,"mode":"launched"}
+{"ts":"2026-12-27T02:08:42.880Z","cmd":"eval","args":"/tmp/tda-perf.js","origin":"http://127.0.0.1:8793/","durationMs":3,"status":"ok","hasCookies":false,"mode":"launched"}
+{"ts":"2026-12-27T02:08:43.590Z","cmd":"viewport","args":"390x844 --scale 2","origin":"http://127.0.0.1:8793/","durationMs":634,"status":"ok","hasCookies":false,"mode":"launched"}
+{"ts":"2026-12-27T02:08:43.663Z","cmd":"goto","args":"http://127.0.0.1:8793/","origin":"http://127.0.0.1:8793/","durationMs":12,"status":"ok","hasCookies":false,"mode":"launched"}
+{"ts":"2026-12-27T02:08:43.731Z","cmd":"eval","args":"/tmp/tda-perf.js","origin":"http://127.0.0.1:8793/","durationMs":9,"status":"ok","hasCookies":false,"mode":"launched"}

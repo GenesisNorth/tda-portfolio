@@ -1,0 +1,19 @@
+# Speed settings for cPanel / Apache hosting
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_headers.c>
+  # Pages are always rechecked, so edits show straight away
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Photos and clips: kept for 30 days. Rename a file if you replace it.
+  <FilesMatch "\.(webp|jpg|png|mp4)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # Code and fonts have unique names per build: kept for a year
+  <FilesMatch "\.(js|css|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+ErrorDocument 404 /404.html

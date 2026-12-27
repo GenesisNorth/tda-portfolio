@@ -7,9 +7,12 @@ export default function Seismic() {
   useEffect(() => {
     const cv = ref.current!, ctx = cv.getContext('2d')!, hero = cv.parentElement!;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const phone = matchMedia('(max-width: 760px)').matches;
+    const gap = 1000 / (phone ? 30 : 60) - 3; // cap the frame rate to save battery
+    let last = 0;
     let W = 0, H = 0, px = 0.72, tx = 0.72, energy = 1, visible = true, frame = 0;
     const size = () => {
-      const d = Math.min(devicePixelRatio || 1, 2);
+      const d = Math.min(devicePixelRatio || 1, phone ? 1.5 : 2);
       W = cv.clientWidth; H = cv.clientHeight;
       cv.width = W * d; cv.height = H * d;
       ctx.setTransform(d, 0, 0, d, 0, 0);
@@ -39,11 +42,12 @@ export default function Seismic() {
       }
     };
     const loop = (ms: number) => {
-      frame = 0;
+      if (visible) frame = requestAnimationFrame(loop); else frame = 0;
+      if (ms - last < gap) return;
+      last = ms;
       px += (tx - px) * 0.06;
       energy += (0.55 - energy) * 0.02;
       draw(ms / 1000);
-      if (visible) frame = requestAnimationFrame(loop);
     };
     const resized = new ResizeObserver(() => { size(); draw(2); });
     resized.observe(cv);
